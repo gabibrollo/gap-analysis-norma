@@ -29,7 +29,7 @@ API da Anthropic.
 - É uma análise preliminar, a validar por especialista. O código confere se o trecho citado
   existe no documento; se ele basta para o status é julgamento da IA, que pode errar.
 - O documento vai inteiro para o modelo. Textos longos pediriam chunking/RAG.
-- Há limite de 5 análises por sessão e 100 por dia no app, para controlar o custo.
+- O app aceita 3 análises por dia, somando todos os visitantes, para controlar o custo.
 - Norma e empresa do exemplo são **fictícias**. Os requisitos se inspiram nos temas da
   IFRS S1/S2, mas não reproduzem a norma.
 

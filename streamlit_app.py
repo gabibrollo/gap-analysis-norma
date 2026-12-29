@@ -15,8 +15,7 @@ import gap
 MAX_REQUISITOS = 12
 MAX_CARACTERES = 15_000
 MAX_CAMPO = 600
-MAX_POR_SESSAO = 5
-MAX_POR_DIA = 100  # somando todos os visitantes; zera se o app reiniciar
+MAX_POR_DIA = 3  # somando todos os visitantes; zera se o app reiniciar
 
 COLUNAS = ["id", "pilar", "titulo", "texto"]
 
@@ -36,17 +35,15 @@ def contador():
 
 
 def reservar_execucao():
-    """Conta a execução nos limites. Devolve o motivo da recusa, ou None."""
-    if st.session_state.get("usos", 0) >= MAX_POR_SESSAO:
-        return f"Limite de {MAX_POR_SESSAO} análises por sessão atingido."
+    """Conta a execução no limite diário. Devolve o motivo da recusa, ou None."""
     c = contador()
     with c["trava"]:
         if c["dia"] != date.today():
             c["dia"], c["usos"] = date.today(), 0
         if c["usos"] >= MAX_POR_DIA:
-            return "Limite diário do app atingido. Tente de novo amanhã."
+            return (f"O app aceita {MAX_POR_DIA} análises por dia, somando todos os "
+                    "visitantes, e o limite de hoje foi atingido. Tente de novo amanhã.")
         c["usos"] += 1
-    st.session_state["usos"] = st.session_state.get("usos", 0) + 1
     return None
 
 
@@ -125,7 +122,7 @@ de revisão manual.
 
 **Limites.** O código garante que o trecho existe, mas quem julga se ele basta é a IA, que pode
 errar: valide com um especialista. São até {MAX_REQUISITOS} requisitos e {MAX_CARACTERES:,}
-caracteres por análise, e {MAX_POR_SESSAO} análises por sessão.
+caracteres por análise, e {MAX_POR_DIA} análises por dia, somando todos os visitantes.
 
 **Dados.** O exemplo é fictício: os requisitos se inspiram nos temas da IFRS S1/S2, sem
 reproduzir a norma, e a empresa não existe. O app não grava o que você envia, mas o texto é
