@@ -1,0 +1,3 @@
+# Só para gerar o PNG com gap.py (depois: playwright install chromium)
+-r requirements.txt
+playwright==1.66.1
